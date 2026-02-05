@@ -1,0 +1,34 @@
+{% extends 'social/base.html' %}
+{% block title %}AI Assistant{% endblock %}
+
+{% block content %}
+  <section class="grid insights">
+    <div class="card">
+      <div class="card-header">
+        <h3>Ask Your Ledger</h3>
+        <p class="muted">Get strategic answers from your data.</p>
+      </div>
+      <form method="post" class="form-grid" data-ai="assistant-form">
+        {% csrf_token %}
+        <div class="field field-full">
+          <label for="question">Question</label>
+          <textarea class="input" id="question" name="question" placeholder="e.g. How can I reduce expenses this month?" required>{{ question }}</textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Ask AI</button>
+        </div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>AI Response</h3>
+        <p class="muted">Actionable insights tailored to your numbers.</p>
+      </div>
+      {% if answer %}
+        <div class="answer" id="ai-assistant-answer">{{ answer|linebreaks }}</div>
+      {% else %}
+        <p class="muted" id="ai-assistant-answer">Ask a question to generate insights.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

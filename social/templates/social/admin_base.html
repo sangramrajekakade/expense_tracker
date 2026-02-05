@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Pulse Ledger</title>
+  <link rel="stylesheet" href="{% static 'social/app.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar admin">
+      <div class="brand">
+        <div class="brand-mark">PA</div>
+        <div>
+          <p class="brand-title">Pulse Admin</p>
+          <p class="brand-sub">Operations Center</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="{% url 'admin_portal' %}">Admin Dashboard</a>
+        <a href="{% url 'dashboard' %}">User Portal</a>
+        <a href="{% url 'transaction_export' %}">Export Transactions</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span>{{ request.user.username }}</span>
+          <span class="chip-sub">Admin</span>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="btn ghost" type="submit">Logout</button>
+        </form>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Admin Portal</p>
+          <h1>{% block title %}Dashboard{% endblock %}</h1>
+        </div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'social/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

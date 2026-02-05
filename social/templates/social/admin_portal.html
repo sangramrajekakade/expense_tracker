@@ -1,0 +1,90 @@
+{% extends 'social/admin_base.html' %}
+{% load finance %}
+{% block title %}Command Center{% endblock %}
+
+{% block content %}
+  <section class="grid metrics">
+    <div class="card glow">
+      <p class="label">Total Users</p>
+      <h2>{{ user_count }}</h2>
+      <p class="muted">Active {{ active_users }} · Staff {{ staff_users }}</p>
+    </div>
+    <div class="card">
+      <p class="label">Transactions</p>
+      <h2>{{ total_tx }}</h2>
+      <p class="muted">All-time records</p>
+    </div>
+    <div class="card">
+      <p class="label">Income Flow</p>
+      <h2>{{ income_total|inr }}</h2>
+      <p class="muted">All users</p>
+    </div>
+    <div class="card">
+      <p class="label">Expense Flow</p>
+      <h2>{{ expense_total|inr }}</h2>
+      <p class="muted">All users</p>
+    </div>
+    <div class="card">
+      <p class="label">Net Flow</p>
+      <h2>{{ net_flow|inr }}</h2>
+      <p class="muted">Income - expense</p>
+    </div>
+  </section>
+
+  <section class="grid insights">
+    <div class="card">
+      <div class="card-header">
+        <h3>Recent Users</h3>
+        <p class="muted">Newest registrations</p>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in recent_users %}
+            <tr>
+              <td>{{ user.username }}</td>
+              <td>{{ user.email|default:"-" }}</td>
+              <td>{{ user.date_joined|date:"M d, Y" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="muted">No users yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Recent Transactions</h3>
+        <p class="muted">Latest activity</p>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Account</th>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for txn in recent_tx %}
+            <tr>
+              <td>{{ txn.user.username }}</td>
+              <td>{{ txn.account.name }}</td>
+              <td>{{ txn.category.name|default:"-" }}</td>
+              <td>{{ txn.amount|inr }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="muted">No transactions yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

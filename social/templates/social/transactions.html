@@ -1,0 +1,97 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Transactions</h3>
+      <div class="row">
+        <a class="btn ghost" href="{% url 'transaction_export' %}">Export CSV</a>
+        <a class="btn primary" href="{% url 'transaction_create' %}">Add Transaction</a>
+      </div>
+    </div>
+    <form class="filter-bar" method="get">
+      <input class="input" type="text" name="q" placeholder="Search merchant or note" value="{{ filters.q }}">
+      <select class="input" name="type">
+        <option value="">All Types</option>
+        <option value="income" {% if filters.type == "income" %}selected{% endif %}>Income</option>
+        <option value="expense" {% if filters.type == "expense" %}selected{% endif %}>Expense</option>
+        <option value="transfer" {% if filters.type == "transfer" %}selected{% endif %}>Transfer</option>
+      </select>
+      <select class="input" name="account">
+        <option value="">All Accounts</option>
+        {% for account in accounts %}
+          <option value="{{ account.id }}" {% if filters.account == account.id|stringformat:"s" %}selected{% endif %}>{{ account.name }}</option>
+        {% endfor %}
+      </select>
+      <select class="input" name="category">
+        <option value="">All Categories</option>
+        {% for category in categories %}
+          <option value="{{ category.id }}" {% if filters.category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+      <select class="input" name="tag">
+        <option value="">All Tags</option>
+        {% for tag in tags %}
+          <option value="{{ tag.id }}" {% if filters.tag == tag.id|stringformat:"s" %}selected{% endif %}>{{ tag.name }}</option>
+        {% endfor %}
+      </select>
+      <input class="input" type="date" name="date_from" value="{{ filters.date_from }}">
+      <input class="input" type="date" name="date_to" value="{{ filters.date_to }}">
+      <button class="btn ghost" type="submit">Filter</button>
+      <a class="btn ghost" href="{% url 'transactions' %}">Reset</a>
+    </form>
+    <div class="stat-grid">
+      <div>
+        <p class="label">Income</p>
+        <h4>{{ income_total|inr }}</h4>
+      </div>
+      <div>
+        <p class="label">Expense</p>
+        <h4>{{ expense_total|inr }}</h4>
+      </div>
+      <div>
+        <p class="label">Net</p>
+        <h4>{{ net_total|inr }}</h4>
+      </div>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Account</th>
+          <th>Category</th>
+          <th>Tags</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in object_list %}
+          <tr>
+            <td>{{ txn.date }}</td>
+            <td>{{ txn.account.name }}</td>
+            <td>{{ txn.category.name|default:"-" }}</td>
+            <td>
+              {% for tag in txn.tags.all %}
+                <span class="pill">{{ tag.name }}</span>
+              {% empty %}
+                <span class="muted">-</span>
+              {% endfor %}
+            </td>
+            <td>{{ txn.get_transaction_type_display }}</td>
+            <td>{{ txn.amount|inr }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'transaction_edit' txn.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'transaction_delete' txn.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="muted">No transactions logged.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

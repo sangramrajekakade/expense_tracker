@@ -1,0 +1,7 @@
+{% extends 'social/base.html' %}
+{% block title %}Watchlist{% endblock %}
+
+{% block content %}
+  {% url 'watchlists' as cancel_url %}
+  {% include 'social/partials/form.html' with heading='Watchlist' cancel_url=cancel_url %}
+{% endblock %}

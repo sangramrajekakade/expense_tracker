@@ -1,0 +1,39 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+{% block title %}Investments{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Investments</h3>
+      <a class="btn primary" href="{% url 'investment_create' %}">Add Investment</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Invested</th>
+          <th>Current Value</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in object_list %}
+          <tr>
+            <td>{{ inv.name }}</td>
+            <td>{{ inv.get_investment_type_display }}</td>
+            <td>{{ inv.invested_amount|inr }}</td>
+            <td>{{ inv.current_value|inr }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'investment_edit' inv.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'investment_delete' inv.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">No investments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

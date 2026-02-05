@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login · Pulse Ledger</title>
+  <link rel="stylesheet" href="{% static 'social/app.css' %}">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1>Welcome Back</h1>
+    <p class="muted">Your INR command center awaits.</p>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+    <p class="muted"><a class="link" href="{% url 'password_reset' %}">Forgot password?</a></p>
+    <p class="muted">New here? <a class="link" href="{% url 'signup' %}">Create an account</a></p>
+  </div>
+</body>
+</html>

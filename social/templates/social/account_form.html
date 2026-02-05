@@ -1,0 +1,7 @@
+{% extends 'social/base.html' %}
+{% block title %}Account{% endblock %}
+
+{% block content %}
+  {% url 'accounts' as cancel_url %}
+  {% include 'social/partials/form.html' with heading='Account Setup' cancel_url=cancel_url %}
+{% endblock %}

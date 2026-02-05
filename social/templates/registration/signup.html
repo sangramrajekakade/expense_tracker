@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up · Pulse Ledger</title>
+  <link rel="stylesheet" href="{% static 'social/app.css' %}">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1>Create your ledger</h1>
+    <p class="muted">Advanced finance tracking in INR.</p>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn primary" type="submit">Sign Up</button>
+    </form>
+    <p class="muted">Already have an account? <a class="link" href="{% url 'login' %}">Login</a></p>
+  </div>
+</body>
+</html>

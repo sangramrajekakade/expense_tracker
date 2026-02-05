@@ -1,0 +1,18 @@
+{% extends 'social/base.html' %}
+{% block title %}Budget{% endblock %}
+
+{% block content %}
+  {% url 'budgets' as cancel_url %}
+  {% if expense_categories_count == 0 %}
+    <div class="notice warning">
+      <div>
+        <strong>Dependencies</strong>
+        <p class="muted">Budgets need at least one expense category.</p>
+      </div>
+      <div class="notice-actions">
+        <a class="btn ghost" href="{% url 'category_create' %}">Add Category</a>
+      </div>
+    </div>
+  {% endif %}
+  {% include 'social/partials/form.html' with heading='Budget' cancel_url=cancel_url %}
+{% endblock %}

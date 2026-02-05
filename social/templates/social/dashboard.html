@@ -1,0 +1,280 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+
+{% block title %}Command Center{% endblock %}
+
+{% block content %}
+  <section class="grid metrics">
+    <div class="card glow">
+      <p class="label">Net Worth</p>
+      <h2>{{ net_worth|inr }}</h2>
+      <p class="muted">Assets {{ total_assets|inr }} · Liabilities {{ total_liabilities|inr }}</p>
+    </div>
+    <div class="card">
+      <p class="label">Monthly Income</p>
+      <h2>{{ month_income|inr }}</h2>
+      <p class="muted">30-day inflow engine</p>
+    </div>
+    <div class="card">
+      <p class="label">Monthly Expense</p>
+      <h2>{{ month_expense|inr }}</h2>
+      <p class="muted">Burn rate {{ burn_rate|floatformat:1 }}%</p>
+    </div>
+    <div class="card">
+      <p class="label">Safe To Spend</p>
+      <h2>{{ safe_to_spend|inr }}</h2>
+      <p class="muted">After recurring bills {{ recurring_total|inr }}</p>
+    </div>
+    <div class="card">
+      <p class="label">Investment Return</p>
+      <h2>{{ investment_return|inr }}</h2>
+      <p class="muted">{{ investment_return_pct|floatformat:1 }}% overall</p>
+    </div>
+  </section>
+
+  <section class="grid charts">
+    <div class="card wide">
+      <div class="card-header">
+        <h3>Cashflow Orbit</h3>
+        <p class="muted">Rolling 30-day income vs expense</p>
+      </div>
+      <canvas id="cashflowChart" height="140"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Category Pulse</h3>
+        <p class="muted">Top expense categories</p>
+      </div>
+      <canvas id="categoryChart" height="180"></canvas>
+    </div>
+  </section>
+
+  <section class="grid insights">
+    <div class="card">
+      <div class="card-header">
+        <h3>Spending Plan</h3>
+        <p class="muted">Income allocation snapshot</p>
+      </div>
+      <div class="row"><span>Income</span><span>{{ spending_plan.income|inr }}</span></div>
+      <div class="row"><span>Bills</span><span>{{ spending_plan.bills|inr }}</span></div>
+      <div class="row"><span>Planned Budgets</span><span>{{ spending_plan.planned|inr }}</span></div>
+      <div class="row"><span>Savings</span><span>{{ spending_plan.savings|inr }}</span></div>
+      <div class="row"><strong>Available</strong><strong>{{ spending_plan.available|inr }}</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Watchlists</h3>
+        <p class="muted">Track category or tag targets</p>
+      </div>
+      {% for wl in watchlists %}
+        <div class="progress">
+          <div class="progress-meta">
+            <span>{{ wl.name }}</span>
+            <span>{{ wl.spent|inr }} / {{ wl.target|inr }}</span>
+          </div>
+          <div class="progress-bar">
+            <div style="width: {{ wl.percent|floatformat:0 }}%"></div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="muted">Create watchlists to track spend.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="grid charts">
+    <div class="card wide">
+      <div class="card-header">
+        <h3>Net Worth Trajectory</h3>
+        <p class="muted">Snapshot history over time</p>
+      </div>
+      <canvas id="networthChart" height="150"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Budget Shield</h3>
+        <p class="muted">Top category drift</p>
+      </div>
+      {% for budget in budget_status %}
+        <div class="progress">
+          <div class="progress-meta">
+            <span>{{ budget.name }}</span>
+            <span>{{ budget.spent|inr }} / {{ budget.budget|inr }}</span>
+          </div>
+          <div class="progress-bar">
+            <div style="width: {{ budget.percent|floatformat:0 }}%"></div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="muted">Set budgets to activate shielding.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="grid charts">
+    <div class="card">
+      <div class="card-header">
+        <h3>Weekday Heat</h3>
+        <p class="muted">Spend intensity by day</p>
+      </div>
+      <canvas id="weekdayChart" height="170"></canvas>
+    </div>
+    <div class="card wide">
+      <div class="card-header">
+        <h3>Wealth Engines</h3>
+        <p class="muted">Goals, debt, and investment focus</p>
+      </div>
+      <div class="split">
+        <div>
+          <h4>Goals</h4>
+          {% for goal in goals %}
+            <div class="progress">
+              <div class="progress-meta">
+                <span>{{ goal.name }}</span>
+                <span>{{ goal.current_amount|inr }} / {{ goal.target_amount|inr }}</span>
+              </div>
+              <div class="progress-bar">
+                <div style="width: {{ goal.progress|floatformat:0 }}%"></div>
+              </div>
+            </div>
+          {% empty %}
+            <p class="muted">Add your first goal.</p>
+          {% endfor %}
+        </div>
+        <div>
+          <h4>Debt Focus</h4>
+          {% for debt in debts %}
+            <div class="row">
+              <span>{{ debt.name }}</span>
+              <span>{{ debt.balance|inr }}</span>
+            </div>
+          {% empty %}
+            <p class="muted">No debt tracked yet.</p>
+          {% endfor %}
+          <h4 class="mt">Investments</h4>
+          {% for inv in investments %}
+            <div class="row">
+              <span>{{ inv.name }}</span>
+              <span>{{ inv.current_value|inr }}</span>
+            </div>
+          {% empty %}
+            <p class="muted">Add investment holdings.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid insights">
+    <div class="card">
+      <div class="card-header">
+        <h3>Insight Radar</h3>
+        <p class="muted">Unique signals that surface hidden moves</p>
+      </div>
+      <ul class="insight-list">
+        {% if alerts %}
+          {% for alert in alerts %}
+            <li>{{ alert }}</li>
+          {% endfor %}
+        {% else %}
+          <li>Your system is balanced this week.</li>
+          <li>Budget drift is under control.</li>
+        {% endif %}
+        <li>Weekend spend ratio: {{ weekend_ratio|floatformat:1 }}% of spend.</li>
+        <li>Category pulse highlights stealth overspend earlier than month end.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Accounts</h3>
+        <p class="muted">Current balances</p>
+      </div>
+      {% for account in accounts %}
+        <div class="row">
+          <span>{{ account.name }}</span>
+          <span>{{ account.balance|inr }}</span>
+        </div>
+      {% empty %}
+        <p class="muted">Add your first account.</p>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>AI Insight</h3>
+        <p class="muted">Summary + deep point-wise insights.</p>
+      </div>
+      <div class="ai-result insight-panel" id="ai-insight-result">
+        <div class="insight-summary muted">Generating insights...</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Quick Add</h3>
+        <p class="muted">Launch a new entry fast</p>
+      </div>
+      <div class="quick-actions">
+        <a class="pill" href="{% url 'transaction_create' %}">Transaction</a>
+        <a class="pill" href="{% url 'account_create' %}">Account</a>
+        <a class="pill" href="{% url 'budget_create' %}">Budget</a>
+        <a class="pill" href="{% url 'recurring_create' %}">Recurring Bill</a>
+        <a class="pill" href="{% url 'goal_create' %}">Goal</a>
+        <a class="pill" href="{% url 'investment_create' %}">Investment</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const cashflowData = {{ cashflow|safe }};
+  const cashLabels = cashflowData.map(item => item.label);
+  const cashIncome = cashflowData.map(item => item.income);
+  const cashExpense = cashflowData.map(item => item.expense);
+
+  new Chart(document.getElementById('cashflowChart'), {
+    type: 'line',
+    data: {
+      labels: cashLabels,
+      datasets: [
+        { label: 'Income', data: cashIncome, borderColor: '#2563eb', tension: 0.4 },
+        { label: 'Expense', data: cashExpense, borderColor: '#f97316', tension: 0.4 }
+      ]
+    },
+    options: { plugins: { legend: { labels: { color: '#475569' }}} , scales: { x: { ticks: { color: '#475569' }}, y: { ticks: { color: '#475569' }}}}
+  });
+
+  const categoryLabels = [{% for cat in top_categories %}'{{ cat.category__name|default:"Uncategorized" }}',{% endfor %}];
+  const categoryTotals = [{% for cat in top_categories %}{{ cat.total }},{% endfor %}];
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: categoryLabels,
+      datasets: [{ data: categoryTotals, backgroundColor: ['#2563eb','#0ea5e9','#f97316','#f59e0b','#10b981','#8b5cf6']}]
+    },
+    options: { plugins: { legend: { labels: { color: '#475569' }}}}
+  });
+
+  const weekdaySpend = {{ weekday_spend|safe }};
+  new Chart(document.getElementById('weekdayChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      datasets: [{ label: 'Spend', data: weekdaySpend, backgroundColor: '#0ea5e9' }]
+    },
+    options: { plugins: { legend: { labels: { color: '#475569' }}} , scales: { x: { ticks: { color: '#475569' }}, y: { ticks: { color: '#475569' }}}}
+  });
+
+  const networthLabels = {{ networth_labels|safe }};
+  const networthValues = {{ networth_values|safe }};
+  new Chart(document.getElementById('networthChart'), {
+    type: 'line',
+    data: {
+      labels: networthLabels,
+      datasets: [
+        { label: 'Net Worth', data: networthValues, borderColor: '#10b981', tension: 0.4 }
+      ]
+    },
+    options: { plugins: { legend: { labels: { color: '#475569' }}} , scales: { x: { ticks: { color: '#475569' }}, y: { ticks: { color: '#475569' }}}}
+  });
+</script>
+{% endblock %}

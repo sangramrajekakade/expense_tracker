@@ -1,0 +1,69 @@
+{% load static %}
+{% load finance %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Ledger</title>
+  <link rel="stylesheet" href="{% static 'social/app.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PL</div>
+        <div>
+          <p class="brand-title">Pulse Ledger</p>
+          <p class="brand-sub">INR Wealth Studio</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'accounts' %}">Accounts</a>
+        <a href="{% url 'transactions' %}">Transactions</a>
+        <a href="{% url 'categories' %}">Categories</a>
+        <a href="{% url 'tags' %}">Tags</a>
+        <a href="{% url 'budgets' %}">Budgets</a>
+        <a href="{% url 'watchlists' %}">Watchlists</a>
+        <a href="{% url 'recurring' %}">Recurring</a>
+        <a href="{% url 'goals' %}">Goals</a>
+        <a href="{% url 'debts' %}">Debt</a>
+        <a href="{% url 'investments' %}">Investments</a>
+        <a href="{% url 'ai_assistant' %}">AI Assistant</a>
+        <a href="{% url 'ai_chat' %}">AI Chat</a>
+        <a href="{% url 'password_change' %}">Change Password</a>
+        {% if request.user.is_staff %}
+          <a href="{% url 'admin_portal' %}">Admin Portal</a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span>{{ request.user.username }}</span>
+          <span class="chip-sub">Logged in</span>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="btn ghost" type="submit">Logout</button>
+        </form>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Personal Finance</p>
+          <h1>{% block title %}Dashboard{% endblock %}</h1>
+        </div>
+        <div class="top-actions">
+          <a class="btn ghost" href="{% url 'snapshot' %}">Snapshot Net Worth</a>
+          <a class="btn primary" href="{% url 'transaction_create' %}">New Transaction</a>
+        </div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'social/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

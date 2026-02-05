@@ -1,0 +1,15 @@
+{% extends 'social/base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h3>Are you sure you want to delete this item?</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="btn danger" type="submit">Delete</button>
+        <a class="btn ghost" href="javascript:history.back()">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

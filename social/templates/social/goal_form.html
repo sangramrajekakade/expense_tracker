@@ -1,0 +1,7 @@
+{% extends 'social/base.html' %}
+{% block title %}Goal{% endblock %}
+
+{% block content %}
+  {% url 'goals' as cancel_url %}
+  {% include 'social/partials/form.html' with heading='Goal' cancel_url=cancel_url %}
+{% endblock %}

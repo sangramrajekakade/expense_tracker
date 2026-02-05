@@ -1,0 +1,36 @@
+{% extends 'social/base.html' %}
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Categories</h3>
+      <a class="btn primary" href="{% url 'category_create' %}">Add Category</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Icon</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in object_list %}
+          <tr>
+            <td>{{ category.name }}</td>
+            <td>{{ category.get_category_type_display }}</td>
+            <td>{{ category.icon }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'category_edit' category.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'category_delete' category.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="muted">No categories yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

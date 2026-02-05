@@ -1,0 +1,19 @@
+{% extends 'social/base.html' %}
+{% block title %}Recurring Bill{% endblock %}
+
+{% block content %}
+  {% url 'recurring' as cancel_url %}
+  {% if accounts_count == 0 and categories_count == 0 %}
+    <div class="notice warning">
+      <div>
+        <strong>Dependencies</strong>
+        <p class="muted">Recurring bills can link to an account and category.</p>
+      </div>
+      <div class="notice-actions">
+        <a class="btn ghost" href="{% url 'account_create' %}">Add Account</a>
+        <a class="btn ghost" href="{% url 'category_create' %}">Add Category</a>
+      </div>
+    </div>
+  {% endif %}
+  {% include 'social/partials/form.html' with heading='Recurring Bill' cancel_url=cancel_url %}
+{% endblock %}

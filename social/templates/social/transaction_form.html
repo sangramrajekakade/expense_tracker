@@ -1,0 +1,32 @@
+{% extends 'social/base.html' %}
+{% block title %}Transaction{% endblock %}
+
+{% block content %}
+  {% url 'transactions' as cancel_url %}
+  <section class="grid insights">
+    <div>
+      {% if accounts_count == 0 or categories_count == 0 %}
+        <div class="notice warning">
+          <div>
+            <strong>Dependencies</strong>
+            <p class="muted">Transactions need at least one account and category.</p>
+          </div>
+          <div class="notice-actions">
+            <a class="btn ghost" href="{% url 'account_create' %}">Add Account</a>
+            <a class="btn ghost" href="{% url 'category_create' %}">Add Category</a>
+          </div>
+        </div>
+      {% endif %}
+      {% include 'social/partials/form.html' with heading='Transaction' cancel_url=cancel_url %}
+    </div>
+    <div class="card ai-panel">
+      <div class="card-header">
+        <h3>AI Transaction Assistant</h3>
+        <p class="muted">Use your description to auto-fill category, type, and merchant.</p>
+      </div>
+      <button class="btn primary" data-ai="transaction-suggest" type="button">Suggest from Description</button>
+      <p class="muted mt" id="ai-transaction-status">Add a description and amount, then click suggest.</p>
+      <div class="ai-result" id="ai-transaction-result"></div>
+    </div>
+  </section>
+{% endblock %}

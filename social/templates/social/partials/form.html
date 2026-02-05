@@ -1,0 +1,35 @@
+<div class="card form-card">
+  <h3>{{ heading }}</h3>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field {% if field.field.widget.input_type == 'checkbox' %}field-checkbox{% endif %}{% if field.field.widget.attrs.data_full %} field-full{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}
+          <label class="checkbox-label">{{ field }} <span>{{ field.label }}</span></label>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="input-wrap{% if field.field.widget.attrs.data_prefix %} has-prefix{% endif %}{% if field.field.widget.attrs.data_suffix %} has-suffix{% endif %}">
+            {% if field.field.widget.attrs.data_prefix %}
+              <span class="prefix">{{ field.field.widget.attrs.data_prefix }}</span>
+            {% endif %}
+            {{ field }}
+            {% if field.field.widget.attrs.data_suffix %}
+              <span class="suffix">{{ field.field.widget.attrs.data_suffix }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if field.help_text %}
+          <small class="help">{{ field.help_text }}</small>
+        {% endif %}
+        {% for error in field.errors %}
+          <div class="error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn ghost" href="{{ cancel_url }}">Cancel</a>
+    </div>
+  </form>
+</div>

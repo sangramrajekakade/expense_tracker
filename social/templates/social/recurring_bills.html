@@ -1,0 +1,41 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+{% block title %}Recurring Bills{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Recurring Bills</h3>
+      <a class="btn primary" href="{% url 'recurring_create' %}">Add Bill</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Amount</th>
+          <th>Frequency</th>
+          <th>Due Day</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for bill in object_list %}
+          <tr>
+            <td>{{ bill.name }}</td>
+            <td>{{ bill.amount|inr }}</td>
+            <td>{{ bill.get_frequency_display }}</td>
+            <td>{{ bill.due_day }}</td>
+            <td>{{ bill.active|yesno:"Active,Paused" }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'recurring_edit' bill.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'recurring_delete' bill.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="muted">No recurring bills yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

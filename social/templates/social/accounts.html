@@ -1,0 +1,39 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+{% block title %}Accounts{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Accounts</h3>
+      <a class="btn primary" href="{% url 'account_create' %}">Add Account</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Institution</th>
+          <th>Balance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for account in object_list %}
+          <tr>
+            <td>{{ account.name }}</td>
+            <td>{{ account.get_account_type_display }}</td>
+            <td>{{ account.institution }}</td>
+            <td>{{ account.balance|inr }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'account_edit' account.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'account_delete' account.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">No accounts yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

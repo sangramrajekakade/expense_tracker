@@ -1,0 +1,39 @@
+{% extends 'social/base.html' %}
+{% load finance %}
+{% block title %}Goals{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header row space">
+      <h3>Goals</h3>
+      <a class="btn primary" href="{% url 'goal_create' %}">Add Goal</a>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Target</th>
+          <th>Current</th>
+          <th>Due</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for goal in object_list %}
+          <tr>
+            <td>{{ goal.name }}</td>
+            <td>{{ goal.target_amount|inr }}</td>
+            <td>{{ goal.current_amount|inr }}</td>
+            <td>{{ goal.due_date|default:"-" }}</td>
+            <td class="row">
+              <a class="link" href="{% url 'goal_edit' goal.pk %}">Edit</a>
+              <a class="link danger" href="{% url 'goal_delete' goal.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">No goals yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

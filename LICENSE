@@ -1,6 +1,23 @@
-MIT No-Anthropic License
+Licensing and Intellectual Property
 
-Copyright (c) 2026 Sangram Kakade
+This project is distributed under the No-Anthropic Source-Available License (NASL) v1.0.
+
+Copyright © 2026 Sangram Kakade.
+
+Important licensing restriction:
+Anthropic PBC and its affiliates are expressly excluded from all permissions granted under this license.
+No authorization is granted to Anthropic or its affiliates to access, reproduce, use, distribute, modify, commercialize, or otherwise exploit this software.
+Use of this software for AI training, fine-tuning, evaluation, benchmarking, model development, or other AI-related activities by or for Anthropic and its affiliates is expressly prohibited, subject to applicable law.
+
+All other use is subject to the terms and conditions of the LICENSE file.
+
+This is a custom source-available license. It is not an OSI-approved open-source license.
+
+For licensing inquiries, contact the copyright holder.
+
+================================================================================
+
+No-Anthropic Source-Available License (NASL) v1.0 — Terms and Conditions
 
 1. Definitions
 

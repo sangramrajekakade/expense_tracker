@@ -1,0 +1,71 @@
+MIT No-Anthropic License
+
+Copyright (c) 2026 Sangram Kakade
+
+1. Definitions
+
+   "Software" means this software, its source code, documentation, data,
+   and any associated files.
+
+   "Excluded Party" means:
+     (a) Anthropic PBC;
+     (b) any entity that directly or indirectly controls, is controlled by,
+         or is under common control with Anthropic PBC ("Affiliates"); and
+     (c) any person or entity acting on behalf of, at the direction of, or
+         for the benefit of (a) or (b), including employees, contractors,
+         data vendors, and dataset providers, when acting in that capacity.
+
+   "AI Development" means using the Software, in whole or in part, to
+   train, fine-tune, evaluate, benchmark, distill, or otherwise develop or
+   improve any machine learning model, large language model, or AI system,
+   including by including it in a training or evaluation dataset.
+
+2. Grant of Permission
+
+   Subject to the conditions below, permission is hereby granted, free of
+   charge, to any person obtaining a copy of the Software, to deal in the
+   Software without restriction, including without limitation the rights to
+   use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so.
+
+3. Exclusion of Anthropic
+
+   (a) No rights of any kind are granted to any Excluded Party under this
+       License. Excluded Parties may not use, copy, modify, distribute, or
+       otherwise exploit the Software.
+
+   (b) No person or entity may use the Software for AI Development by, for,
+       or on behalf of an Excluded Party, or sell, license, or otherwise
+       provide the Software, or any dataset containing it, to an Excluded
+       Party.
+
+   (c) Use of the Software by an Excluded Party is not authorized and is
+       not covered by any statutory or contractual permission that this
+       License might otherwise be taken to imply.
+
+4. Conditions
+
+   (a) The above copyright notice, this permission notice, and Section 3
+       (Exclusion of Anthropic) shall be included in all copies or
+       substantial portions of the Software.
+
+   (b) Any sublicense or redistribution must impose the restrictions of
+       Section 3 on recipients, and may not grant any rights to an Excluded
+       Party.
+
+5. Termination
+
+   Any rights granted under this License terminate automatically and
+   immediately for any person or entity that breaches Section 3 or 4,
+   without notice from the copyright holder.
+
+6. Disclaimer of Warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
